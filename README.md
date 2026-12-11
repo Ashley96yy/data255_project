@@ -266,3 +266,36 @@ summary (default absolute tolerance `1e-6`). It then writes:
 The repository intentionally ignores `best.pt` and generated results. Run the
 command in the original Windows/RTX 4090 checkout where the 12 checkpoints and
 Oxford-IIIT Pet data remain available, then retain the generated output folder.
+
+## Formal test evaluation
+
+Freeze the checkpoint runs and overlap manifest before inspecting test scores.
+The evaluator scores two cohorts in a single inference pass per checkpoint:
+`official_full` (all 3,669 official test images) and `overlap_filtered`
+(3,646 test images, excluding the 23 known overlaps). The independent
+`configs/test_overlap_exclusions.json` manifest records official row indices,
+filenames, and audit provenance. Training and validation split files are
+read-only inputs.
+
+Preflight checks the run records, checkpoint paths, split/source hashes, and
+official test filenames. It does not open sample images or masks or run inference.
+Replace the paths with the local dataset and checkpoint locations:
+
+```text
+python -m scripts.evaluate_test --check-only --runs-root PATH_TO_RUNS --data-root PATH_TO_DATA --experiments e1_unet_ce e2_unet_ce_dice e3_unet_wce e4_unet_wce_dice --seeds 42 43 44
+```
+
+When the team is ready for formal evaluation, use the frozen experiment and seed
+list. Choose a new output directory and the desired device (`mps` on a compatible
+Mac, `cuda` on the RTX machine, or `cpu`):
+
+```text
+python -m scripts.evaluate_test --run-test --runs-root PATH_TO_RUNS --data-root PATH_TO_DATA --experiments e1_unet_ce e2_unet_ce_dice e3_unet_wce e4_unet_wce_dice --seeds 42 43 44 --device mps --output-dir results/formal_test
+```
+
+The output contains `test_evaluation.json`, `per_run_metrics.csv`, and
+`aggregate_metrics.csv`. Both cohorts include dataset-level confusion counts,
+mIoU, macro Dice, and all class IoU/Dice scores in the per-run output. The
+aggregate CSV gives the mean and sample standard deviation across seeds per
+cohort. The JSON also records checkpoint hashes, training metadata, the
+exclusion manifest, and cohort sizes.
