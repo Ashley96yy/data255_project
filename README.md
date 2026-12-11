@@ -219,3 +219,50 @@ Hashes all 7,349 images (pHash + MD5) and writes candidate pairs within and
 across train/val/test to `results/data_audit/duplicate_pairs.csv` and
 `duplicate_summary.json` (default threshold: pHash distance <= 6 of 64 bits).
 Candidates need visual review; the script does not change the split.
+
+## Validation Gaussian blur robustness (Member A)
+
+Evaluate the already-selected E1-E4 `best.pt` checkpoints on the **validation
+split only** at fixed Gaussian blur strengths. This command does not train,
+select a model, tune sigma, or load the test split:
+
+```bash
+python -m scripts.evaluate_blur_robustness \
+  --runs-root results/windows_4090_full \
+  --data-root data \
+  --sigmas 0 1 2 \
+  --seeds 42 43 44 \
+  --device cuda \
+  --num-workers 4
+```
+
+Run a checkpoint/provenance audit without loading data first:
+
+```bash
+python -m scripts.evaluate_blur_robustness \
+  --runs-root results/windows_4090_full \
+  --check-only
+```
+
+Sigma is measured in pixels after the RGB image is resized to the 256 x 256
+model input. The Gaussian kernel spans approximately +/-3 sigma (1, 7, and 13
+pixels for sigma 0, 1, and 2); sigma 0 is an exact identity. The evaluator
+explicitly reverses the training normalization, blurs only the RGB tensor in
+the [0, 1] space, then reapplies mean/std 0.5 normalization. The segmentation
+mask is never blurred or otherwise changed.
+
+All 12 original checkpoint files must normally be present: E1-E4 x seeds
+42/43/44. The evaluator verifies the saved split and source SHA-256 values,
+loads each saved model state strictly, accumulates a dataset-level confusion
+matrix, and requires the sigma-0 scores to reproduce the saved clean validation
+summary (default absolute tolerance `1e-6`). It then writes:
+
+- `blur_robustness.json` with preprocessing/provenance and per-run results;
+- `per_run_metrics.csv` with mIoU, per-class IoU, clean drops, confusion
+  matrices, training configs, checkpoint paths, and checkpoint SHA-256 values;
+- `aggregate_metrics.csv` with mean and sample standard deviation over seeds;
+- `blur_robustness_curves.png` comparing mIoU and all three class IoUs.
+
+The repository intentionally ignores `best.pt` and generated results. Run the
+command in the original Windows/RTX 4090 checkout where the 12 checkpoints and
+Oxford-IIIT Pet data remain available, then retain the generated output folder.
