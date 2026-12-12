@@ -219,3 +219,121 @@ Hashes all 7,349 images (pHash + MD5) and writes candidate pairs within and
 across train/val/test to `results/data_audit/duplicate_pairs.csv` and
 `duplicate_summary.json` (default threshold: pHash distance <= 6 of 64 bits).
 Candidates need visual review; the script does not change the split.
+
+## Validation Gaussian blur robustness
+
+Evaluate the already-selected E1-E4 `best.pt` checkpoints on the **validation
+split only** at fixed Gaussian blur strengths. This command does not train,
+select a model, tune sigma, or load the test split:
+
+```bash
+python -m scripts.evaluate_blur_robustness \
+  --runs-root results/windows_4090_full \
+  --data-root data \
+  --sigmas 0 1 2 \
+  --seeds 42 43 44 \
+  --device cuda \
+  --num-workers 4
+```
+
+Run a checkpoint/provenance audit without loading data first:
+
+```bash
+python -m scripts.evaluate_blur_robustness \
+  --runs-root results/windows_4090_full \
+  --check-only
+```
+
+Sigma is measured in pixels after the RGB image is resized to the 256 x 256
+model input. The Gaussian kernel spans approximately +/-3 sigma (1, 7, and 13
+pixels for sigma 0, 1, and 2); sigma 0 is an exact identity. The evaluator
+explicitly reverses the training normalization, blurs only the RGB tensor in
+the [0, 1] space, then reapplies mean/std 0.5 normalization. The segmentation
+mask is never blurred or otherwise changed.
+
+All 12 original checkpoint files must normally be present: E1-E4 x seeds
+42/43/44. The evaluator verifies the saved split and source SHA-256 values,
+loads each saved model state strictly, accumulates a dataset-level confusion
+matrix, and requires the sigma-0 scores to reproduce the saved clean validation
+summary (default absolute tolerance `1e-6`). It then writes:
+
+- `blur_robustness.json` with preprocessing/provenance and per-run results;
+- `per_run_metrics.csv` with mIoU, per-class IoU, clean drops, confusion
+  matrices, training configs, checkpoint paths, and checkpoint SHA-256 values;
+- `aggregate_metrics.csv` with mean and sample standard deviation over seeds;
+- `blur_robustness_curves.png` comparing mIoU and all three class IoUs.
+
+The repository intentionally ignores `best.pt` and generated results. Run the
+command in the original Windows/RTX 4090 checkout where the 12 checkpoints and
+Oxford-IIIT Pet data remain available, then retain the generated output folder.
+
+## Formal test evaluation
+
+Freeze the checkpoint runs and overlap manifest before inspecting test scores.
+The evaluator scores two cohorts in a single inference pass per checkpoint:
+`official_full` (all 3,669 official test images) and `overlap_filtered`
+(3,646 test images, excluding the 23 known overlaps).
+
+E0 (Small FCN) is intentionally excluded from the test evaluation: it was
+trained with a different architecture, epoch budget (20 vs. 30), seed count
+(1 vs. 3) and GPU, so a test score would not be a fair comparison with E1-E4.
+It is reported as a validation-only reference. This was decided before any
+test evaluation was run. The independent
+`configs/test_overlap_exclusions.json` manifest records official row indices,
+filenames, and audit provenance. Training and validation split files are
+read-only inputs.
+
+Preflight checks the run records, checkpoint paths, split/source hashes, and
+official test filenames. It also opens each `best.pt` and checks that its saved
+config, metadata and epoch match `run.json`. The class-weights path is compared
+by file name only, because `best.pt` stores the absolute training-machine path
+and the published `run.json` stores `configs/class_weights.json`. For E3/E4, the
+current `configs/class_weights.json` must match the recorded SHA-256. Preflight
+does not open sample images or masks or run inference.
+Replace the paths with the local dataset and checkpoint locations:
+
+```text
+python -m scripts.evaluate_test --check-only --runs-root PATH_TO_RUNS --data-root PATH_TO_DATA --experiments e1_unet_ce e2_unet_ce_dice e3_unet_wce e4_unet_wce_dice --seeds 42 43 44
+```
+
+When the team is ready for formal evaluation, use the frozen experiment and seed
+list. Choose a new output directory and the desired device (`mps` on a compatible
+Mac, `cuda` on the RTX machine, or `cpu`):
+
+```text
+python -m scripts.evaluate_test --run-test --runs-root PATH_TO_RUNS --data-root PATH_TO_DATA --experiments e1_unet_ce e2_unet_ce_dice e3_unet_wce e4_unet_wce_dice --seeds 42 43 44 --device mps --output-dir results/formal_test
+```
+
+The output contains `test_evaluation.json`, `per_run_metrics.csv`, and
+`aggregate_metrics.csv`. Both cohorts include dataset-level confusion counts,
+mIoU, macro Dice, and all class IoU/Dice scores in the per-run output. The
+aggregate CSV gives the mean and sample standard deviation across seeds per
+cohort. The JSON also records checkpoint hashes, training metadata, the
+exclusion manifest, and cohort sizes.
+
+## E0-E4 validation prediction figures
+
+`scripts/visualize_predictions.py` compares the selected checkpoints image by
+image on the **validation split only** (the test split is never loaded):
+
+```bash
+python -m scripts.visualize_predictions \
+  --runs-root results/windows_4090_full --data-root data \
+  --e0-run-dir results/e0_small_fcn/full_20261027T171436Z_9f44b7fa \
+  --seed 42 --device cuda --output-dir results/prediction_visualization
+```
+
+It writes:
+
+- `per_image_scores.csv`: per-image mIoU and class IoUs for every model, plus
+  pet share, border share and pet/background RGB contrast for each image (the
+  inputs for the contrast and thin-border error-analysis tests);
+- `fixed_cases.png`: Input | Ground truth | E0 | E1 | E2 | E3 | E4 for the six
+  E0 report cases (panels A-F), or for `--positions` if given;
+- `changed_cases.png`: the images whose border IoU rose or fell most from E1
+  to E4 (`--changed-count` of each);
+- `cases.json`: checkpoint hashes, selected cases, and a check that the pooled
+  per-image counts reproduce each run's recorded validation mIoU.
+
+It needs the same `best.pt` files as the blur and test evaluators. Without
+`--e0-run-dir` the E0 column is omitted. Colours match the E0 example figure.
