@@ -265,7 +265,7 @@ def plot_aggregate(rows, path):
         "border_iou": "Border IoU",
     }
     experiments = list(dict.fromkeys(row["experiment"] for row in rows))
-    figure, axes = plt.subplots(2, 2, figsize=(12, 9), sharex=True, sharey=True)
+    figure, axes = plt.subplots(2, 2, figsize=(12, 9), sharex=True)
     for axis, metric in zip(axes.flat, METRIC_NAMES):
         for experiment in experiments:
             selected = sorted(
@@ -285,7 +285,9 @@ def plot_aggregate(rows, path):
         axis.set_title(labels[metric])
         axis.set_ylabel("IoU")
         axis.grid(alpha=0.25)
-        axis.set_ylim(0, 1)
+        # Auto y-limits per panel: differences of a few points would look
+        # flat on a shared 0-1 axis.
+        axis.margins(y=0.15)
     for axis in axes[-1]:
         axis.set_xlabel("Gaussian blur sigma (pixels at resized model input)")
     handles, legend_labels = axes[0, 0].get_legend_handles_labels()
