@@ -21,6 +21,8 @@ from src.training import save_json
 
 
 OFFICIAL_SAMPLES = 3669
+# Guard against a stale manifest: must change together with
+# configs/test_overlap_exclusions.json.
 OVERLAP_COUNTS = {"train": 16, "val": 7}
 OFFICIAL = "official_full"
 FILTERED = "overlap_filtered"

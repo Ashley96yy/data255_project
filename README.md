@@ -220,7 +220,7 @@ across train/val/test to `results/data_audit/duplicate_pairs.csv` and
 `duplicate_summary.json` (default threshold: pHash distance <= 6 of 64 bits).
 Candidates need visual review; the script does not change the split.
 
-## Validation Gaussian blur robustness (Member A)
+## Validation Gaussian blur robustness
 
 Evaluate the already-selected E1-E4 `best.pt` checkpoints on the **validation
 split only** at fixed Gaussian blur strengths. This command does not train,
