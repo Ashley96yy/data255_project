@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from importlib.metadata import version
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import platform
 from statistics import mean, stdev
 
@@ -27,6 +27,42 @@ FILTERED = "overlap_filtered"
 METRICS = ("miou", "macro_dice") + tuple(
     f"{name}_{metric}" for metric in ("iou", "dice") for name in CLASS_NAMES
 )
+
+
+def comparable_config(config):
+    """Training config with the class-weights path reduced to its file name.
+
+    ``scripts/train.py`` stored an absolute, machine-specific weights path in
+    ``best.pt``; the published ``run.json`` files use the repository-relative
+    path. The file contents are checked separately by SHA-256.
+    """
+    config = dict(config or {})
+    loss = dict(config.get("loss") or {})
+    if loss.get("class_weights_path"):
+        loss["class_weights_path"] = PureWindowsPath(str(loss["class_weights_path"])).name
+        config["loss"] = loss
+    return config
+
+
+def checkpoint_issues(item, checkpoint, weights_path):
+    """Differences between a checkpoint and its run record, ignoring path spelling."""
+    record = item["record"]
+    issues = []
+    if comparable_config(checkpoint.get("config")) != comparable_config(record["config"]):
+        issues.append("checkpoint config does not match run.json")
+    if checkpoint.get("metadata") != record["metadata"]:
+        issues.append("checkpoint metadata does not match run.json")
+    if checkpoint.get("epoch") != record.get("best_epoch"):
+        issues.append(
+            f"checkpoint epoch {checkpoint.get('epoch')!r} != best_epoch {record.get('best_epoch')!r}"
+        )
+    recorded = record["metadata"].get("class_weights_sha256")
+    if (record["config"].get("loss") or {}).get("class_weights_path"):
+        if recorded is None:
+            issues.append("weighted loss run has no recorded class_weights_sha256")
+        elif recorded != sha256(weights_path):
+            issues.append(f"class weights changed since training: {weights_path}")
+    return issues
 
 
 def validate_exclusions(manifest, filenames, split_hash):
@@ -147,6 +183,10 @@ def parse_args(argv=None):
     parser.add_argument(
         "--exclusions", type=Path, default=Path("configs/test_overlap_exclusions.json")
     )
+    parser.add_argument(
+        "--class-weights", type=Path, default=Path("configs/class_weights.json"),
+        help="Weights file whose SHA-256 must match E3/E4 training metadata.",
+    )
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -183,8 +223,12 @@ def main(argv=None):
             f"Missing runs: {coverage['missing_runs']}; "
             f"missing checkpoints: {coverage['missing_checkpoints']}"
         )
+    weights_path = resolve(args.class_weights)
     for item in runs:
         issues = provenance_issues(item, split_path)
+        checkpoint = torch.load(item["checkpoint_path"], map_location="cpu", weights_only=True)
+        issues += checkpoint_issues(item, checkpoint, weights_path)
+        del checkpoint
         if issues:
             raise ValueError(f"{item['run_dir']}: " + "; ".join(issues))
     sizes = {item["record"]["config"]["image_size"] for item in runs}
@@ -214,8 +258,9 @@ def main(argv=None):
     for item in runs:
         model, checkpoint = load_checkpoint_model(item, device)
         record = item["record"]
-        if checkpoint.get("config") != record["config"] or checkpoint.get("metadata") != record["metadata"]:
-            raise ValueError(f"Checkpoint provenance does not match {item['run_path']}.")
+        issues = checkpoint_issues(item, checkpoint, weights_path)
+        if issues:
+            raise ValueError(f"{item['run_path']}: " + "; ".join(issues))
         provenance = {
             "experiment": item["experiment"], "seed": item["seed"],
             "selected_epoch": checkpoint["epoch"],

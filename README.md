@@ -278,7 +278,12 @@ filenames, and audit provenance. Training and validation split files are
 read-only inputs.
 
 Preflight checks the run records, checkpoint paths, split/source hashes, and
-official test filenames. It does not open sample images or masks or run inference.
+official test filenames. It also opens each `best.pt` and checks that its saved
+config, metadata and epoch match `run.json`. The class-weights path is compared
+by file name only, because `best.pt` stores the absolute training-machine path
+and the published `run.json` stores `configs/class_weights.json`. For E3/E4, the
+current `configs/class_weights.json` must match the recorded SHA-256. Preflight
+does not open sample images or masks or run inference.
 Replace the paths with the local dataset and checkpoint locations:
 
 ```text

@@ -141,5 +141,65 @@ class TestEvaluation(unittest.TestCase):
                     })
 
 
+
+class CheckpointProvenanceTest(unittest.TestCase):
+    """best.pt keeps the absolute training path; run.json was published with a relative one."""
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.weights = Path(self.directory.name) / "class_weights.json"
+        self.weights.write_text('{"source_split": "train"}', encoding="utf-8")
+        self.config = {
+            "experiment": "e3_unet_wce", "seed": 42, "model": "unet",
+            "loss": {"name": "wce", "class_weights_path": "configs/class_weights.json",
+                     "class_weight_scheme": "median_frequency"},
+        }
+        self.metadata = {"class_weights_sha256": evaluation.sha256(self.weights)}
+        self.item = {"record": {"config": self.config, "metadata": self.metadata, "best_epoch": 30}}
+
+    def tearDown(self):
+        self.directory.cleanup()
+
+    def checkpoint(self, weights_path, **changes):
+        config = json.loads(json.dumps(self.config))
+        config["loss"]["class_weights_path"] = weights_path
+        return {"config": config, "metadata": dict(self.metadata), "epoch": 30, **changes}
+
+    def test_absolute_training_paths_match_published_relative_path(self):
+        for path in (
+            r"C:\Users\member\data255_project\configs\class_weights.json",
+            "/home/member/data255_project/configs/class_weights.json",
+            "configs/class_weights.json",
+        ):
+            self.assertEqual(
+                evaluation.checkpoint_issues(self.item, self.checkpoint(path), self.weights), [], path
+            )
+
+    def test_real_differences_are_still_reported(self):
+        cases = {
+            "config": self.checkpoint(r"C:\x\other_weights.json"),
+            "epoch": self.checkpoint(r"C:\x\class_weights.json", epoch=29),
+            "metadata": self.checkpoint(r"C:\x\class_weights.json", metadata={"other": 1}),
+        }
+        for expected, checkpoint in cases.items():
+            issues = evaluation.checkpoint_issues(self.item, checkpoint, self.weights)
+            self.assertTrue(any(expected in issue for issue in issues), (expected, issues))
+
+    def test_changed_weights_file_is_reported(self):
+        self.weights.write_text('{"source_split": "train", "edited": true}', encoding="utf-8")
+        issues = evaluation.checkpoint_issues(
+            self.item, self.checkpoint("configs/class_weights.json"), self.weights
+        )
+        self.assertEqual(len(issues), 1)
+        self.assertIn("class weights changed", issues[0])
+
+    def test_unweighted_runs_do_not_need_weights(self):
+        item = {"record": {"config": {"loss": {"name": "ce"}}, "metadata": {}, "best_epoch": 1}}
+        checkpoint = {"config": {"loss": {"name": "ce"}}, "metadata": {}, "epoch": 1}
+        self.assertEqual(
+            evaluation.checkpoint_issues(item, checkpoint, self.weights.with_name("missing.json")), []
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
