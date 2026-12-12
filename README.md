@@ -272,7 +272,13 @@ Oxford-IIIT Pet data remain available, then retain the generated output folder.
 Freeze the checkpoint runs and overlap manifest before inspecting test scores.
 The evaluator scores two cohorts in a single inference pass per checkpoint:
 `official_full` (all 3,669 official test images) and `overlap_filtered`
-(3,646 test images, excluding the 23 known overlaps). The independent
+(3,646 test images, excluding the 23 known overlaps).
+
+E0 (Small FCN) is intentionally excluded from the test evaluation: it was
+trained with a different architecture, epoch budget (20 vs. 30), seed count
+(1 vs. 3) and GPU, so a test score would not be a fair comparison with E1-E4.
+It is reported as a validation-only reference. This was decided before any
+test evaluation was run. The independent
 `configs/test_overlap_exclusions.json` manifest records official row indices,
 filenames, and audit provenance. Training and validation split files are
 read-only inputs.
