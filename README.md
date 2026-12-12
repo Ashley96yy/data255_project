@@ -299,3 +299,30 @@ mIoU, macro Dice, and all class IoU/Dice scores in the per-run output. The
 aggregate CSV gives the mean and sample standard deviation across seeds per
 cohort. The JSON also records checkpoint hashes, training metadata, the
 exclusion manifest, and cohort sizes.
+
+## E0-E4 validation prediction figures
+
+`scripts/visualize_predictions.py` compares the selected checkpoints image by
+image on the **validation split only** (the test split is never loaded):
+
+```bash
+python -m scripts.visualize_predictions \
+  --runs-root results/windows_4090_full --data-root data \
+  --e0-run-dir results/e0_small_fcn/full_20261027T171436Z_9f44b7fa \
+  --seed 42 --device cuda --output-dir results/prediction_visualization
+```
+
+It writes:
+
+- `per_image_scores.csv`: per-image mIoU and class IoUs for every model, plus
+  pet share, border share and pet/background RGB contrast for each image (the
+  inputs for the contrast and thin-border error-analysis tests);
+- `fixed_cases.png`: Input | Ground truth | E0 | E1 | E2 | E3 | E4 for the six
+  E0 report cases (panels A-F), or for `--positions` if given;
+- `changed_cases.png`: the images whose border IoU rose or fell most from E1
+  to E4 (`--changed-count` of each);
+- `cases.json`: checkpoint hashes, selected cases, and a check that the pooled
+  per-image counts reproduce each run's recorded validation mIoU.
+
+It needs the same `best.pt` files as the blur and test evaluators. Without
+`--e0-run-dir` the E0 column is omitted. Colours match the E0 example figure.
