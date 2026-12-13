@@ -2,6 +2,10 @@
 
 Initial project scaffold for a reproducible DATA255 proposal on U-Net-based semantic segmentation using the Oxford-IIIT Pet dataset.
 
+See the [reproducibility guide](docs/reproducibility.md) for the archived results,
+the commands to regenerate the main tables and figures, and the cross-member
+reproduction record.
+
 ## Project goal
 
 Build and evaluate a U-Net segmentation baseline on pet images and trimap annotations. The planned evaluation includes region-level metrics (Dice and IoU) and boundary-focused error analysis. Research questions, hypotheses, and final experiment variants will be documented before model training begins.
@@ -263,9 +267,9 @@ summary (default absolute tolerance `1e-6`). It then writes:
 - `aggregate_metrics.csv` with mean and sample standard deviation over seeds;
 - `blur_robustness_curves.png` comparing mIoU and all three class IoUs.
 
-The repository intentionally ignores `best.pt` and generated results. Run the
-command in the original Windows/RTX 4090 checkout where the 12 checkpoints and
-Oxford-IIIT Pet data remain available, then retain the generated output folder.
+The submitted MPS results are included in `results/blur_robustness/`. Use the
+[reproducibility guide](docs/reproducibility.md#gaussian-blur-results) for the
+archived settings and for rebuilding the plot from the saved scores.
 
 ## Formal test evaluation
 

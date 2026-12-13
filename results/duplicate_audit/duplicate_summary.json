@@ -1,0 +1,26 @@
+{
+  "method": "64-bit pHash (imagehash) + MD5 of file bytes",
+  "phash_threshold_bits": 6,
+  "images_by_split": {
+    "excluded": 7,
+    "test": 3669,
+    "train": 2937,
+    "val": 736
+  },
+  "candidate_pairs": 47,
+  "exact_file_matches": 0,
+  "pairs_by_split_pair": {
+    "excluded-excluded": 0,
+    "excluded-test": 0,
+    "excluded-train": 0,
+    "excluded-val": 0,
+    "test-test": 8,
+    "test-train": 17,
+    "test-val": 7,
+    "train-train": 9,
+    "train-val": 6,
+    "val-val": 0
+  },
+  "cross_split_pairs": 30,
+  "note": "Candidates need visual review; the split is not modified by this script."
+}

@@ -1,0 +1,58 @@
+{
+  "dataset": "Oxford-IIIT Pet",
+  "audit_script_commit": "d74802c7065ed63417c5b3323f5588b81b8c3db9",
+  "split_csv": "configs/train_val_split_clean.csv",
+  "split_csv_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+  "imagehash_version": "4.3.2",
+  "phash_threshold_bits": 6,
+  "reviewed_cross_split_pairs": 30,
+  "review_scope": "All rows in cross_split_candidates.csv, using the paired preview images; counts are pairs.",
+  "counts": {
+    "likely_same_photo_or_edited_variant": 29,
+    "same_subject_and_scene_likely_different_frame": 1,
+    "exact_file_matches": 0,
+    "identical_native_size_decoded_rgb_pairs": 0
+  },
+  "counts_by_split_pair": {
+    "train-val": {"likely_same_photo_or_edited_variant": 6, "likely_different_frame": 0},
+    "train-test": {"likely_same_photo_or_edited_variant": 16, "likely_different_frame": 1},
+    "val-test": {"likely_same_photo_or_edited_variant": 7, "likely_different_frame": 0}
+  },
+  "phash_zero_pairs": {
+    "count": 27,
+    "visual_assessment": "Each pair appears to depict the same underlying photo."
+  },
+  "nonzero_phash_pairs": [
+    {
+      "split_pair": "train-val",
+      "image_id_a": "trainval:2261",
+      "image_id_b": "trainval:2272",
+      "file_a": "boxer_162.jpg",
+      "file_b": "boxer_172.jpg",
+      "phash_distance": 2,
+      "visual_assessment": "Likely the same photograph in color and grayscale.",
+      "preview": "candidates_train-val_1.png"
+    },
+    {
+      "split_pair": "train-test",
+      "image_id_a": "trainval:1851",
+      "image_id_b": "test:96",
+      "file_a": "Abyssinian_151.jpg",
+      "file_b": "Abyssinian_99.jpg",
+      "phash_distance": 4,
+      "visual_assessment": "Likely versions of the same photograph; sharpness and watermark differ.",
+      "preview": "candidates_test-train_3.png"
+    },
+    {
+      "split_pair": "train-test",
+      "image_id_a": "trainval:2960",
+      "image_id_b": "test:2203",
+      "file_a": "newfoundland_172.jpg",
+      "file_b": "newfoundland_2.jpg",
+      "phash_distance": 4,
+      "visual_assessment": "Likely a different frame of the same subject and scene; the dog's pose and framing differ.",
+      "preview": "candidates_test-train_3.png"
+    }
+  ],
+  "split_modified": false
+}

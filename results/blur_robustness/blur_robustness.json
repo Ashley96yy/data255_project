@@ -1,0 +1,2872 @@
+{
+  "schema_version": 1,
+  "evaluation_split": "validation",
+  "test_set_used": false,
+  "model_selection_or_tuning_performed": false,
+  "sigma_definition": "Gaussian standard deviation in pixels after RGB resize to the model input size; kernel size = 2*ceil(3*sigma)+1, with sigma 0 an exact identity.",
+  "preprocessing_order": [
+    "resize RGB to 256x256 with bilinear interpolation",
+    "convert RGB to float tensor in [0,1]",
+    "apply fixed Gaussian blur to RGB only (mask unchanged)",
+    "normalize RGB with mean=[0.5,0.5,0.5], std=[0.5,0.5,0.5]"
+  ],
+  "sigmas_pixels": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "coverage": {
+    "expected": [
+      {
+        "experiment": "e1_unet_ce",
+        "seed": 42
+      },
+      {
+        "experiment": "e1_unet_ce",
+        "seed": 43
+      },
+      {
+        "experiment": "e1_unet_ce",
+        "seed": 44
+      },
+      {
+        "experiment": "e2_unet_ce_dice",
+        "seed": 42
+      },
+      {
+        "experiment": "e2_unet_ce_dice",
+        "seed": 43
+      },
+      {
+        "experiment": "e2_unet_ce_dice",
+        "seed": 44
+      },
+      {
+        "experiment": "e3_unet_wce",
+        "seed": 42
+      },
+      {
+        "experiment": "e3_unet_wce",
+        "seed": 43
+      },
+      {
+        "experiment": "e3_unet_wce",
+        "seed": 44
+      },
+      {
+        "experiment": "e4_unet_wce_dice",
+        "seed": 42
+      },
+      {
+        "experiment": "e4_unet_wce_dice",
+        "seed": 43
+      },
+      {
+        "experiment": "e4_unet_wce_dice",
+        "seed": 44
+      }
+    ],
+    "found_runs": [
+      {
+        "experiment": "e1_unet_ce",
+        "seed": 42,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e1_unet_ce",
+        "seed": 43,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed43_20261126T212640Z_2da07e96",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e1_unet_ce",
+        "seed": 44,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed44_20261126T225304Z_7ffb7f90",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e2_unet_ce_dice",
+        "seed": 42,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e2_unet_ce_dice",
+        "seed": 43,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed43_20261126T214751Z_f5d5a96a",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e2_unet_ce_dice",
+        "seed": 44,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed44_20261126T231420Z_c3cbbe94",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e3_unet_wce",
+        "seed": 42,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e3_unet_wce",
+        "seed": 43,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed43_20261126T220925Z_f0fa6963",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e3_unet_wce",
+        "seed": 44,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed44_20261126T233546Z_26b1d6e2",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e4_unet_wce_dice",
+        "seed": 42,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e4_unet_wce_dice",
+        "seed": 43,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed43_20261126T223043Z_460760c6",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      },
+      {
+        "experiment": "e4_unet_wce_dice",
+        "seed": 44,
+        "run_dir": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed44_20261126T235656Z_16f7dd32",
+        "checkpoint_exists": true,
+        "summary_exists": true
+      }
+    ],
+    "missing_runs": [],
+    "missing_checkpoints": [],
+    "ignored": [],
+    "split_path": "/Users/dingyuyao/Documents/Codex/2026-12-11/referenced-chatgpt-conversation-this-is-an/work/data255_project/configs/train_val_split_clean.csv",
+    "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+    "provenance_issues": []
+  },
+  "per_run": [
+    {
+      "experiment": "e1_unet_ce",
+      "seed": 42,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7481645247109081,
+      "foreground_iou": 0.8264314057336276,
+      "background_iou": 0.9049643605701908,
+      "border_iou": 0.5130978078289059,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          13008708,
+          486908,
+          675921
+        ],
+        [
+          578768,
+          27084615,
+          973351
+        ],
+        [
+          990515,
+          805288,
+          3630422
+        ]
+      ],
+      "selected_epoch": 29,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b/best.pt",
+      "checkpoint_sha256": "1b2733ba5fe2a513fad1523b833bf57bf199eb22aeb76ce17d35ad246a97852c",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b/run.json",
+      "config_file": "configs\\e1_unet_ce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce"
+        },
+        "experiment": "e1_unet_ce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 3.592633464943873e-06,
+        "foreground_iou": 3.865538421576886e-07,
+        "background_iou": 2.535742254283768e-06,
+        "border_iou": 8.628711982483495e-06
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e1_unet_ce",
+      "seed": 42,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.7188637384102087,
+      "foreground_iou": 0.7953454797185076,
+      "background_iou": 0.8851496034166606,
+      "border_iou": 0.4760961320954577,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12950550,
+          577560,
+          643427
+        ],
+        [
+          930329,
+          26587074,
+          1119331
+        ],
+        [
+          1181058,
+          822520,
+          3422647
+        ]
+      ],
+      "selected_epoch": 29,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b/best.pt",
+      "checkpoint_sha256": "1b2733ba5fe2a513fad1523b833bf57bf199eb22aeb76ce17d35ad246a97852c",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b/run.json",
+      "config_file": "configs\\e1_unet_ce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce"
+        },
+        "experiment": "e1_unet_ce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.029300786300699433,
+      "foreground_iou_drop_from_clean": 0.031085926015120058,
+      "background_iou_drop_from_clean": 0.019814757153530205,
+      "border_iou_drop_from_clean": 0.0370016757334482
+    },
+    {
+      "experiment": "e1_unet_ce",
+      "seed": 42,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.6491714156880433,
+      "foreground_iou": 0.7143309745100497,
+      "background_iou": 0.8359154697483855,
+      "border_iou": 0.3972678028056946,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12085080,
+          1291764,
+          794693
+        ],
+        [
+          1454754,
+          26023050,
+          1158930
+        ],
+        [
+          1291749,
+          1202700,
+          2931776
+        ]
+      ],
+      "selected_epoch": 29,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b/best.pt",
+      "checkpoint_sha256": "1b2733ba5fe2a513fad1523b833bf57bf199eb22aeb76ce17d35ad246a97852c",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b/run.json",
+      "config_file": "configs\\e1_unet_ce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce"
+        },
+        "experiment": "e1_unet_ce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.09899310902286484,
+      "foreground_iou_drop_from_clean": 0.11210043122357793,
+      "background_iou_drop_from_clean": 0.06904889082180532,
+      "border_iou_drop_from_clean": 0.11583000502321128
+    },
+    {
+      "experiment": "e1_unet_ce",
+      "seed": 43,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7430528134341422,
+      "foreground_iou": 0.8283312434931885,
+      "background_iou": 0.9071363260849883,
+      "border_iou": 0.4936908707242496,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          13155884,
+          544873,
+          470780
+        ],
+        [
+          536219,
+          27352546,
+          747969
+        ],
+        [
+          1174639,
+          971023,
+          3280563
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed43_20261126T212640Z_2da07e96/best.pt",
+      "checkpoint_sha256": "c463e625cf8227866dd75c932a118ea6ac3dcda75e83a11b2299c2c79e749b59",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed43_20261126T212640Z_2da07e96/run.json",
+      "config_file": "configs\\e1_unet_ce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce"
+        },
+        "experiment": "e1_unet_ce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed43_20261126T212640Z_2da07e96/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 5.044880693194642e-07,
+        "foreground_iou": 2.325113807932766e-06,
+        "background_iou": 5.349386315023352e-07,
+        "border_iou": 1.3465882313656863e-06
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e1_unet_ce",
+      "seed": 43,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.7118024628481198,
+      "foreground_iou": 0.7912412262480647,
+      "background_iou": 0.8849565017909866,
+      "border_iou": 0.4592096605053078,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12987333,
+          726605,
+          457599
+        ],
+        [
+          926056,
+          26903175,
+          807503
+        ],
+        [
+          1316280,
+          1037223,
+          3072722
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed43_20261126T212640Z_2da07e96/best.pt",
+      "checkpoint_sha256": "c463e625cf8227866dd75c932a118ea6ac3dcda75e83a11b2299c2c79e749b59",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed43_20261126T212640Z_2da07e96/run.json",
+      "config_file": "configs\\e1_unet_ce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce"
+        },
+        "experiment": "e1_unet_ce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed43_20261126T212640Z_2da07e96/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.031250350586022435,
+      "foreground_iou_drop_from_clean": 0.03709001724512384,
+      "background_iou_drop_from_clean": 0.02217982429400167,
+      "border_iou_drop_from_clean": 0.034481210218941793
+    },
+    {
+      "experiment": "e1_unet_ce",
+      "seed": 43,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.6025502864588326,
+      "foreground_iou": 0.6459060248769699,
+      "background_iou": 0.8018458077925606,
+      "border_iou": 0.3598990267069673,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          10240623,
+          3346655,
+          584259
+        ],
+        [
+          718729,
+          27314859,
+          603146
+        ],
+        [
+          964398,
+          2081588,
+          2380239
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed43_20261126T212640Z_2da07e96/best.pt",
+      "checkpoint_sha256": "c463e625cf8227866dd75c932a118ea6ac3dcda75e83a11b2299c2c79e749b59",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed43_20261126T212640Z_2da07e96/run.json",
+      "config_file": "configs\\e1_unet_ce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce"
+        },
+        "experiment": "e1_unet_ce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed43_20261126T212640Z_2da07e96/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.14050252697530963,
+      "foreground_iou_drop_from_clean": 0.18242521861621863,
+      "background_iou_drop_from_clean": 0.10529051829242764,
+      "border_iou_drop_from_clean": 0.13379184401728234
+    },
+    {
+      "experiment": "e1_unet_ce",
+      "seed": 44,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7377844711688927,
+      "foreground_iou": 0.821150275086557,
+      "background_iou": 0.9032471808573234,
+      "border_iou": 0.48895595756279764,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12922928,
+          552341,
+          696268
+        ],
+        [
+          597631,
+          27409313,
+          629790
+        ],
+        [
+          968424,
+          1156232,
+          3301569
+        ]
+      ],
+      "selected_epoch": 27,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed44_20261126T225304Z_7ffb7f90/best.pt",
+      "checkpoint_sha256": "e0046f0955c1290aed2d033f675bc1b785bc12750e78987760a7d34e6878ce35",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed44_20261126T225304Z_7ffb7f90/run.json",
+      "config_file": "configs\\e1_unet_ce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce"
+        },
+        "experiment": "e1_unet_ce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed44_20261126T225304Z_7ffb7f90/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 1.2143440191181298e-06,
+        "foreground_iou": 1.5259242900356185e-06,
+        "background_iou": 1.1788264009382488e-07,
+        "border_iou": 2.2349904076901517e-06
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e1_unet_ce",
+      "seed": 44,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.7013079851239853,
+      "foreground_iou": 0.7814674627483453,
+      "background_iou": 0.878016879136603,
+      "border_iou": 0.4444396134870074,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12747738,
+          797436,
+          626363
+        ],
+        [
+          993576,
+          26979801,
+          663357
+        ],
+        [
+          1147451,
+          1293942,
+          2984832
+        ]
+      ],
+      "selected_epoch": 27,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed44_20261126T225304Z_7ffb7f90/best.pt",
+      "checkpoint_sha256": "e0046f0955c1290aed2d033f675bc1b785bc12750e78987760a7d34e6878ce35",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed44_20261126T225304Z_7ffb7f90/run.json",
+      "config_file": "configs\\e1_unet_ce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce"
+        },
+        "experiment": "e1_unet_ce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed44_20261126T225304Z_7ffb7f90/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.036476486044907386,
+      "foreground_iou_drop_from_clean": 0.03968281233821169,
+      "background_iou_drop_from_clean": 0.025230301720720383,
+      "border_iou_drop_from_clean": 0.04451634407579025
+    },
+    {
+      "experiment": "e1_unet_ce",
+      "seed": 44,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.5911841287579186,
+      "foreground_iou": 0.664812799871959,
+      "background_iou": 0.8018358252845786,
+      "border_iou": 0.30690376111721795,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          10932665,
+          2692808,
+          546064
+        ],
+        [
+          1182812,
+          27021731,
+          432191
+        ],
+        [
+          1090378,
+          2370288,
+          1965559
+        ]
+      ],
+      "selected_epoch": 27,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed44_20261126T225304Z_7ffb7f90/best.pt",
+      "checkpoint_sha256": "e0046f0955c1290aed2d033f675bc1b785bc12750e78987760a7d34e6878ce35",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed44_20261126T225304Z_7ffb7f90/run.json",
+      "config_file": "configs\\e1_unet_ce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce"
+        },
+        "experiment": "e1_unet_ce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e1_unet_ce/full_seed44_20261126T225304Z_7ffb7f90/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.14660034241097408,
+      "foreground_iou_drop_from_clean": 0.15633747521459807,
+      "background_iou_drop_from_clean": 0.10141135557274472,
+      "border_iou_drop_from_clean": 0.18205219644557968
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "seed": 42,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.755586339519548,
+      "foreground_iou": 0.8346052582478865,
+      "background_iou": 0.9100691048899316,
+      "border_iou": 0.5220846554208256,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          13084019,
+          466589,
+          620929
+        ],
+        [
+          544603,
+          27300668,
+          791463
+        ],
+        [
+          960755,
+          895133,
+          3570337
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e/best.pt",
+      "checkpoint_sha256": "35e9ae5efc0a66f955aa8d64255431fac7ed1e5554964baa21c267182509b664",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e/run.json",
+      "config_file": "configs\\e2_unet_ce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce_dice",
+          "dice_weight": 1.0
+        },
+        "experiment": "e2_unet_ce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 1.3369882433389435e-06,
+        "foreground_iou": 8.711261964000627e-07,
+        "background_iou": 8.465703339455288e-07,
+        "border_iou": 2.293268200004306e-06
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "seed": 42,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.7215250494820444,
+      "foreground_iou": 0.7959793481780324,
+      "background_iou": 0.8863337324583659,
+      "border_iou": 0.48226206780973513,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12829978,
+          727858,
+          613701
+        ],
+        [
+          849777,
+          26905163,
+          881794
+        ],
+        [
+          1097167,
+          990975,
+          3338083
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e/best.pt",
+      "checkpoint_sha256": "35e9ae5efc0a66f955aa8d64255431fac7ed1e5554964baa21c267182509b664",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e/run.json",
+      "config_file": "configs\\e2_unet_ce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce_dice",
+          "dice_weight": 1.0
+        },
+        "experiment": "e2_unet_ce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.03406129003750358,
+      "foreground_iou_drop_from_clean": 0.03862591006985405,
+      "background_iou_drop_from_clean": 0.02373537243156576,
+      "border_iou_drop_from_clean": 0.039822587611090476
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "seed": 42,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.6431158187589466,
+      "foreground_iou": 0.7026648093404345,
+      "background_iou": 0.8303997878936631,
+      "border_iou": 0.39628285904274224,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          11478752,
+          1964351,
+          728434
+        ],
+        [
+          1092198,
+          26734864,
+          809672
+        ],
+        [
+          1072293,
+          1594087,
+          2759845
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e/best.pt",
+      "checkpoint_sha256": "35e9ae5efc0a66f955aa8d64255431fac7ed1e5554964baa21c267182509b664",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e/run.json",
+      "config_file": "configs\\e2_unet_ce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce_dice",
+          "dice_weight": 1.0
+        },
+        "experiment": "e2_unet_ce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.11247052076060138,
+      "foreground_iou_drop_from_clean": 0.13194044890745193,
+      "background_iou_drop_from_clean": 0.07966931699626856,
+      "border_iou_drop_from_clean": 0.12580179637808336
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "seed": 43,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7535159719885116,
+      "foreground_iou": 0.8320788645889957,
+      "background_iou": 0.906270466468302,
+      "border_iou": 0.5221985849082372,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12919156,
+          525413,
+          726968
+        ],
+        [
+          477870,
+          27173156,
+          985708
+        ],
+        [
+          876953,
+          821348,
+          3727924
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed43_20261126T214751Z_f5d5a96a/best.pt",
+      "checkpoint_sha256": "74c522f19883ce896a98faf1d2a00b98feb33edbaadac1bf350795da392456df",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed43_20261126T214751Z_f5d5a96a/run.json",
+      "config_file": "configs\\e2_unet_ce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce_dice",
+          "dice_weight": 1.0
+        },
+        "experiment": "e2_unet_ce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed43_20261126T214751Z_f5d5a96a/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 6.26248010116015e-08,
+        "foreground_iou": 2.577787086011085e-07,
+        "background_iou": 6.316967123831674e-07,
+        "border_iou": 5.617924068168634e-07
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "seed": 43,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.7174016943131947,
+      "foreground_iou": 0.7890250558350707,
+      "background_iou": 0.880463445854142,
+      "border_iou": 0.48271658125037115,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12416866,
+          996958,
+          757713
+        ],
+        [
+          615032,
+          26947267,
+          1074435
+        ],
+        [
+          950404,
+          972084,
+          3503737
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed43_20261126T214751Z_f5d5a96a/best.pt",
+      "checkpoint_sha256": "74c522f19883ce896a98faf1d2a00b98feb33edbaadac1bf350795da392456df",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed43_20261126T214751Z_f5d5a96a/run.json",
+      "config_file": "configs\\e2_unet_ce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce_dice",
+          "dice_weight": 1.0
+        },
+        "experiment": "e2_unet_ce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed43_20261126T214751Z_f5d5a96a/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.03611427767531694,
+      "foreground_iou_drop_from_clean": 0.04305380875392506,
+      "background_iou_drop_from_clean": 0.02580702061415996,
+      "border_iou_drop_from_clean": 0.03948200365786608
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "seed": 43,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.5378072254240218,
+      "foreground_iou": 0.5093426395112696,
+      "background_iou": 0.7530116343825012,
+      "border_iou": 0.3510674023782947,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          7571360,
+          5713918,
+          886259
+        ],
+        [
+          215445,
+          27744984,
+          676305
+        ],
+        [
+          477982,
+          2494707,
+          2453536
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed43_20261126T214751Z_f5d5a96a/best.pt",
+      "checkpoint_sha256": "74c522f19883ce896a98faf1d2a00b98feb33edbaadac1bf350795da392456df",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed43_20261126T214751Z_f5d5a96a/run.json",
+      "config_file": "configs\\e2_unet_ce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce_dice",
+          "dice_weight": 1.0
+        },
+        "experiment": "e2_unet_ce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed43_20261126T214751Z_f5d5a96a/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.2157087465644898,
+      "foreground_iou_drop_from_clean": 0.32273622507772615,
+      "background_iou_drop_from_clean": 0.15325883208580082,
+      "border_iou_drop_from_clean": 0.17113118252994253
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "seed": 44,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7464908278825552,
+      "foreground_iou": 0.8194174087148475,
+      "background_iou": 0.9043375809334538,
+      "border_iou": 0.5157174939993643,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12607571,
+          615448,
+          948518
+        ],
+        [
+          461769,
+          27298393,
+          876572
+        ],
+        [
+          752712,
+          933883,
+          3739630
+        ]
+      ],
+      "selected_epoch": 29,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed44_20261126T231420Z_c3cbbe94/best.pt",
+      "checkpoint_sha256": "66063fc15e0ff1f351b1066193a2c934861504ba9325daa6afe330672d4651eb",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed44_20261126T231420Z_c3cbbe94/run.json",
+      "config_file": "configs\\e2_unet_ce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce_dice",
+          "dice_weight": 1.0
+        },
+        "experiment": "e2_unet_ce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed44_20261126T231420Z_c3cbbe94/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 1.1253546702283401e-06,
+        "foreground_iou": 1.7894384469752111e-06,
+        "background_iou": 2.1630507640590935e-07,
+        "border_iou": 5.381807534177163e-06
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "seed": 44,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.6883903395699953,
+      "foreground_iou": 0.7502359646494647,
+      "background_iou": 0.8603945864024936,
+      "border_iou": 0.45454046765802747,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          11696373,
+          1625005,
+          850159
+        ],
+        [
+          590696,
+          27212868,
+          833170
+        ],
+        [
+          828026,
+          1366619,
+          3231580
+        ]
+      ],
+      "selected_epoch": 29,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed44_20261126T231420Z_c3cbbe94/best.pt",
+      "checkpoint_sha256": "66063fc15e0ff1f351b1066193a2c934861504ba9325daa6afe330672d4651eb",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed44_20261126T231420Z_c3cbbe94/run.json",
+      "config_file": "configs\\e2_unet_ce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce_dice",
+          "dice_weight": 1.0
+        },
+        "experiment": "e2_unet_ce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed44_20261126T231420Z_c3cbbe94/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.05810048831255987,
+      "foreground_iou_drop_from_clean": 0.06918144406538274,
+      "background_iou_drop_from_clean": 0.04394299453096029,
+      "border_iou_drop_from_clean": 0.061177026341336815
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "seed": 44,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.5076997610984592,
+      "foreground_iou": 0.49900543307054346,
+      "background_iou": 0.7365088024528941,
+      "border_iou": 0.2875850477719399,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          7549552,
+          5964894,
+          657091
+        ],
+        [
+          472064,
+          27746052,
+          418618
+        ],
+        [
+          485597,
+          3070769,
+          1869859
+        ]
+      ],
+      "selected_epoch": 29,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed44_20261126T231420Z_c3cbbe94/best.pt",
+      "checkpoint_sha256": "66063fc15e0ff1f351b1066193a2c934861504ba9325daa6afe330672d4651eb",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed44_20261126T231420Z_c3cbbe94/run.json",
+      "config_file": "configs\\e2_unet_ce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "ce_dice",
+          "dice_weight": 1.0
+        },
+        "experiment": "e2_unet_ce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed44_20261126T231420Z_c3cbbe94/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.238791066784096,
+      "foreground_iou_drop_from_clean": 0.320411975644304,
+      "background_iou_drop_from_clean": 0.16782877848055977,
+      "border_iou_drop_from_clean": 0.2281324462274244
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "seed": 42,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7464570748712657,
+      "foreground_iou": 0.8263118100371273,
+      "background_iou": 0.8968710566273836,
+      "border_iou": 0.5161883579492861,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12515555,
+          345800,
+          1310182
+        ],
+        [
+          402587,
+          26361435,
+          1872712
+        ],
+        [
+          572162,
+          410136,
+          4443927
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53/best.pt",
+      "checkpoint_sha256": "ac74e3c056e51ad04014c0a7041d0fc7229b7a7df5771252693f6cae0183c9f9",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53/run.json",
+      "config_file": "configs\\e3_unet_wce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce",
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e3_unet_wce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 6.93520050720764e-07,
+        "foreground_iou": 4.824896051802696e-06,
+        "background_iou": 1.4133109288438916e-06,
+        "border_iou": 1.331024970907535e-06
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "seed": 42,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.714141442627776,
+      "foreground_iou": 0.7887194673513749,
+      "background_iou": 0.8764631062783662,
+      "border_iou": 0.477241754253587,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12000709,
+          633094,
+          1537734
+        ],
+        [
+          446171,
+          26097519,
+          2093044
+        ],
+        [
+          597726,
+          506119,
+          4322380
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53/best.pt",
+      "checkpoint_sha256": "ac74e3c056e51ad04014c0a7041d0fc7229b7a7df5771252693f6cae0183c9f9",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53/run.json",
+      "config_file": "configs\\e3_unet_wce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce",
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e3_unet_wce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.032315632243489656,
+      "foreground_iou_drop_from_clean": 0.0375923426857524,
+      "background_iou_drop_from_clean": 0.020407950349017434,
+      "border_iou_drop_from_clean": 0.03894660369569908
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "seed": 42,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.5943758783569898,
+      "foreground_iou": 0.5990555663799246,
+      "background_iou": 0.8025182536548159,
+      "border_iou": 0.38155381503622887,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          8977902,
+          2665459,
+          2528176
+        ],
+        [
+          399725,
+          26030458,
+          2206551
+        ],
+        [
+          415498,
+          1133777,
+          3876950
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53/best.pt",
+      "checkpoint_sha256": "ac74e3c056e51ad04014c0a7041d0fc7229b7a7df5771252693f6cae0183c9f9",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53/run.json",
+      "config_file": "configs\\e3_unet_wce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce",
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e3_unet_wce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.15208119651427587,
+      "foreground_iou_drop_from_clean": 0.22725624365720265,
+      "background_iou_drop_from_clean": 0.09435280297256776,
+      "border_iou_drop_from_clean": 0.1346345429130572
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "seed": 43,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7372377714003789,
+      "foreground_iou": 0.8199686085550283,
+      "background_iou": 0.8887459321290895,
+      "border_iou": 0.5029987735170192,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12402140,
+          415780,
+          1353617
+        ],
+        [
+          388626,
+          26189670,
+          2058438
+        ],
+        [
+          564977,
+          415604,
+          4445644
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed43_20261126T220925Z_f0fa6963/best.pt",
+      "checkpoint_sha256": "e1dc1d90f5ce27a321a4810d9ba44509c197074aa91767544409293226e7f7fd",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed43_20261126T220925Z_f0fa6963/run.json",
+      "config_file": "configs\\e3_unet_wce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce",
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e3_unet_wce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed43_20261126T220925Z_f0fa6963/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 1.134331921837095e-06,
+        "foreground_iou": 9.466151184023275e-07,
+        "background_iou": 1.610174975796852e-06,
+        "border_iou": 8.462056714231281e-07
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "seed": 43,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.6982119721001522,
+      "foreground_iou": 0.770221585735251,
+      "background_iou": 0.8628834790978956,
+      "border_iou": 0.46153085146731015,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          11768221,
+          870052,
+          1533264
+        ],
+        [
+          475480,
+          25942622,
+          2218632
+        ],
+        [
+          631990,
+          558249,
+          4235986
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed43_20261126T220925Z_f0fa6963/best.pt",
+      "checkpoint_sha256": "e1dc1d90f5ce27a321a4810d9ba44509c197074aa91767544409293226e7f7fd",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed43_20261126T220925Z_f0fa6963/run.json",
+      "config_file": "configs\\e3_unet_wce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce",
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e3_unet_wce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed43_20261126T220925Z_f0fa6963/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.03902579930022676,
+      "foreground_iou_drop_from_clean": 0.049747022819777276,
+      "background_iou_drop_from_clean": 0.025862453031193833,
+      "border_iou_drop_from_clean": 0.041467922049709005
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "seed": 43,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.5580215756365262,
+      "foreground_iou": 0.5416410579646304,
+      "background_iou": 0.7728998669935824,
+      "border_iou": 0.35952380195136596,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          8175613,
+          3667425,
+          2328499
+        ],
+        [
+          509960,
+          26134377,
+          1992397
+        ],
+        [
+          412656,
+          1509247,
+          3504322
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed43_20261126T220925Z_f0fa6963/best.pt",
+      "checkpoint_sha256": "e1dc1d90f5ce27a321a4810d9ba44509c197074aa91767544409293226e7f7fd",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed43_20261126T220925Z_f0fa6963/run.json",
+      "config_file": "configs\\e3_unet_wce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce",
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e3_unet_wce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed43_20261126T220925Z_f0fa6963/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.17921619576385273,
+      "foreground_iou_drop_from_clean": 0.27832755059039793,
+      "background_iou_drop_from_clean": 0.1158460651355071,
+      "border_iou_drop_from_clean": 0.1434749715656532
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "seed": 44,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7419054604161275,
+      "foreground_iou": 0.822700447413963,
+      "background_iou": 0.8904720365041218,
+      "border_iou": 0.5125438973302977,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12564454,
+          325121,
+          1281962
+        ],
+        [
+          522134,
+          26146576,
+          1968024
+        ],
+        [
+          578539,
+          400747,
+          4446939
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed44_20261126T233546Z_26b1d6e2/best.pt",
+      "checkpoint_sha256": "9797801d0a55ccdbfcda75ade07c8a0292de5578c1f4551e08e439e5f4578979",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed44_20261126T233546Z_26b1d6e2/run.json",
+      "config_file": "configs\\e3_unet_wce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce",
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e3_unet_wce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed44_20261126T233546Z_26b1d6e2/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 2.518249365923708e-06,
+        "foreground_iou": 1.0472235568714794e-06,
+        "background_iou": 4.007365455249712e-06,
+        "border_iou": 2.5001590857609557e-06
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "seed": 44,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.7025279402648884,
+      "foreground_iou": 0.788716434329995,
+      "background_iou": 0.8523722754652129,
+      "border_iou": 0.46649511099945734,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12718577,
+          245087,
+          1207873
+        ],
+        [
+          1152682,
+          24891213,
+          2592839
+        ],
+        [
+          801446,
+          320458,
+          4304321
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed44_20261126T233546Z_26b1d6e2/best.pt",
+      "checkpoint_sha256": "9797801d0a55ccdbfcda75ade07c8a0292de5578c1f4551e08e439e5f4578979",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed44_20261126T233546Z_26b1d6e2/run.json",
+      "config_file": "configs\\e3_unet_wce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce",
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e3_unet_wce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed44_20261126T233546Z_26b1d6e2/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.039377520151239076,
+      "foreground_iou_drop_from_clean": 0.03398401308396792,
+      "background_iou_drop_from_clean": 0.038099761038908886,
+      "border_iou_drop_from_clean": 0.04604878633084036
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "seed": 44,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.6319741820689058,
+      "foreground_iou": 0.6992778648329608,
+      "background_iou": 0.8036761082052994,
+      "border_iou": 0.39296857316845696,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          11585214,
+          886350,
+          1699973
+        ],
+        [
+          1511795,
+          24204499,
+          2920440
+        ],
+        [
+          884065,
+          594147,
+          3948013
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed44_20261126T233546Z_26b1d6e2/best.pt",
+      "checkpoint_sha256": "9797801d0a55ccdbfcda75ade07c8a0292de5578c1f4551e08e439e5f4578979",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed44_20261126T233546Z_26b1d6e2/run.json",
+      "config_file": "configs\\e3_unet_wce.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce",
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e3_unet_wce",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e3_unet_wce/full_seed44_20261126T233546Z_26b1d6e2/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.10993127834722172,
+      "foreground_iou_drop_from_clean": 0.12342258258100214,
+      "background_iou_drop_from_clean": 0.08679592829882232,
+      "border_iou_drop_from_clean": 0.11957532416184075
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "seed": 42,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7510321131740465,
+      "foreground_iou": 0.8278874418566422,
+      "background_iou": 0.8993558253285883,
+      "border_iou": 0.5258530723369093,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12691512,
+          342714,
+          1137311
+        ],
+        [
+          511730,
+          26478568,
+          1646436
+        ],
+        [
+          646730,
+          462256,
+          4317239
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe/best.pt",
+      "checkpoint_sha256": "6b7e6e2dd0623d8321c56332c5d5598579536e5f41fd829a59f9628145595104",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe/run.json",
+      "config_file": "configs\\e4_unet_wce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce_dice",
+          "dice_weight": 1.0,
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e4_unet_wce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 1.9239517848879117e-06,
+        "foreground_iou": 3.1107939991725786e-06,
+        "background_iou": 1.7529689477768784e-08,
+        "border_iou": 2.67859104519097e-06
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "seed": 42,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.7123290587527616,
+      "foreground_iou": 0.7837122888195776,
+      "background_iou": 0.872533109905284,
+      "border_iou": 0.48074177753342334,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12178541,
+          582658,
+          1410338
+        ],
+        [
+          704093,
+          25951412,
+          1981229
+        ],
+        [
+          663926,
+          523218,
+          4239081
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe/best.pt",
+      "checkpoint_sha256": "6b7e6e2dd0623d8321c56332c5d5598579536e5f41fd829a59f9628145595104",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe/run.json",
+      "config_file": "configs\\e4_unet_wce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce_dice",
+          "dice_weight": 1.0,
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e4_unet_wce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.038703054421284855,
+      "foreground_iou_drop_from_clean": 0.04417515303706465,
+      "background_iou_drop_from_clean": 0.026822715423304277,
+      "border_iou_drop_from_clean": 0.04511129480348591
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "seed": 42,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.6349807961966331,
+      "foreground_iou": 0.682935713877445,
+      "background_iou": 0.8227977367596992,
+      "border_iou": 0.399208937952755,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          10729547,
+          1261494,
+          2180496
+        ],
+        [
+          901146,
+          25212383,
+          2523205
+        ],
+        [
+          638235,
+          744033,
+          4043957
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe/best.pt",
+      "checkpoint_sha256": "6b7e6e2dd0623d8321c56332c5d5598579536e5f41fd829a59f9628145595104",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe/run.json",
+      "config_file": "configs\\e4_unet_wce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 42,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce_dice",
+          "dice_weight": 1.0,
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e4_unet_wce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.11605131697741344,
+      "foreground_iou_drop_from_clean": 0.1449517279791972,
+      "background_iou_drop_from_clean": 0.07655808856888902,
+      "border_iou_drop_from_clean": 0.12664413438415423
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "seed": 43,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7492529768381267,
+      "foreground_iou": 0.8227304283380874,
+      "background_iou": 0.9005053948475752,
+      "border_iou": 0.5245231073287175,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12546551,
+          614244,
+          1010742
+        ],
+        [
+          361730,
+          26884476,
+          1390528
+        ],
+        [
+          716626,
+          603897,
+          4105702
+        ]
+      ],
+      "selected_epoch": 27,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed43_20261126T223043Z_460760c6/best.pt",
+      "checkpoint_sha256": "e114d603aa92d4a810a6ff2dfcde29f1cfa3b76a9f7534e262f8f4753997f414",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed43_20261126T223043Z_460760c6/run.json",
+      "config_file": "configs\\e4_unet_wce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce_dice",
+          "dice_weight": 1.0,
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e4_unet_wce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed43_20261126T223043Z_460760c6/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 8.743979114100853e-07,
+        "foreground_iou": 1.1797319880990642e-06,
+        "background_iou": 2.532775883468119e-07,
+        "border_iou": 3.549648134315575e-06
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "seed": 43,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.7059377735614062,
+      "foreground_iou": 0.7677114819851604,
+      "background_iou": 0.869397825092047,
+      "border_iou": 0.4807040136070111,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          11863986,
+          1228848,
+          1078703
+        ],
+        [
+          510929,
+          26696000,
+          1429805
+        ],
+        [
+          771238,
+          840729,
+          3814258
+        ]
+      ],
+      "selected_epoch": 27,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed43_20261126T223043Z_460760c6/best.pt",
+      "checkpoint_sha256": "e114d603aa92d4a810a6ff2dfcde29f1cfa3b76a9f7534e262f8f4753997f414",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed43_20261126T223043Z_460760c6/run.json",
+      "config_file": "configs\\e4_unet_wce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce_dice",
+          "dice_weight": 1.0,
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e4_unet_wce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed43_20261126T223043Z_460760c6/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.04331520327672056,
+      "foreground_iou_drop_from_clean": 0.055018946352927034,
+      "background_iou_drop_from_clean": 0.031107569755528197,
+      "border_iou_drop_from_clean": 0.04381909372170645
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "seed": 43,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.4748782898819734,
+      "foreground_iou": 0.39343813742301287,
+      "background_iou": 0.7158514630146436,
+      "border_iou": 0.31534526920826356,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          5786168,
+          7239421,
+          1145948
+        ],
+        [
+          219677,
+          27693633,
+          723424
+        ],
+        [
+          315464,
+          2810129,
+          2300632
+        ]
+      ],
+      "selected_epoch": 27,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed43_20261126T223043Z_460760c6/best.pt",
+      "checkpoint_sha256": "e114d603aa92d4a810a6ff2dfcde29f1cfa3b76a9f7534e262f8f4753997f414",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed43_20261126T223043Z_460760c6/run.json",
+      "config_file": "configs\\e4_unet_wce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 43,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce_dice",
+          "dice_weight": 1.0,
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e4_unet_wce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed43_20261126T223043Z_460760c6/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.27437468695615336,
+      "foreground_iou_drop_from_clean": 0.42929229091507454,
+      "background_iou_drop_from_clean": 0.18465393183293155,
+      "border_iou_drop_from_clean": 0.20917783812045398
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "seed": 44,
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "miou": 0.7547258697466975,
+      "foreground_iou": 0.8314908530843795,
+      "background_iou": 0.9032867031448828,
+      "border_iou": 0.5294000530108303,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12574563,
+          472784,
+          1124190
+        ],
+        [
+          324822,
+          26750777,
+          1561135
+        ],
+        [
+          626553,
+          505417,
+          4294255
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed44_20261126T235656Z_16f7dd32/best.pt",
+      "checkpoint_sha256": "457c25410b8ac9b749190d013bc42122358f83e54176c2d53c316e14c42ac859",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed44_20261126T235656Z_16f7dd32/run.json",
+      "config_file": "configs\\e4_unet_wce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce_dice",
+          "dice_weight": 1.0,
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e4_unet_wce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed44_20261126T235656Z_16f7dd32/summary.json",
+      "clean_reproduction_abs_delta": {
+        "miou": 3.2500656977907383e-06,
+        "foreground_iou": 2.264688402475734e-06,
+        "background_iou": 3.323112737430023e-06,
+        "border_iou": 4.1623959533554356e-06
+      },
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.0,
+      "foreground_iou_drop_from_clean": 0.0,
+      "background_iou_drop_from_clean": 0.0,
+      "border_iou_drop_from_clean": 0.0
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "seed": 44,
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "miou": 0.7177173443871983,
+      "foreground_iou": 0.7962615346824297,
+      "background_iou": 0.8751509344793236,
+      "border_iou": 0.48173956399984147,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          12385970,
+          585924,
+          1199643
+        ],
+        [
+          618563,
+          26015877,
+          2002294
+        ],
+        [
+          765053,
+          504645,
+          4156527
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed44_20261126T235656Z_16f7dd32/best.pt",
+      "checkpoint_sha256": "457c25410b8ac9b749190d013bc42122358f83e54176c2d53c316e14c42ac859",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed44_20261126T235656Z_16f7dd32/run.json",
+      "config_file": "configs\\e4_unet_wce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce_dice",
+          "dice_weight": 1.0,
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e4_unet_wce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed44_20261126T235656Z_16f7dd32/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.03700852535949928,
+      "foreground_iou_drop_from_clean": 0.03522931840194987,
+      "background_iou_drop_from_clean": 0.028135768665559224,
+      "border_iou_drop_from_clean": 0.047660489010988794
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "seed": 44,
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "miou": 0.6021054399794599,
+      "foreground_iou": 0.6201307839604803,
+      "background_iou": 0.8043458506330604,
+      "border_iou": 0.38183968534483886,
+      "samples": 736,
+      "pixels": 48234496,
+      "batches": 92,
+      "confusion_matrix": [
+        [
+          9544547,
+          2383297,
+          2243693
+        ],
+        [
+          602381,
+          25766789,
+          2267564
+        ],
+        [
+          617266,
+          1014434,
+          3794525
+        ]
+      ],
+      "selected_epoch": 30,
+      "checkpoint_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed44_20261126T235656Z_16f7dd32/best.pt",
+      "checkpoint_sha256": "457c25410b8ac9b749190d013bc42122358f83e54176c2d53c316e14c42ac859",
+      "run_json_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed44_20261126T235656Z_16f7dd32/run.json",
+      "config_file": "configs\\e4_unet_wce_dice.json",
+      "training_config": {
+        "model": "unet",
+        "base_channels": 64,
+        "depth": 4,
+        "bilinear": false,
+        "seed": 44,
+        "image_size": 256,
+        "batch_size": 8,
+        "num_workers": 0,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "augment": true,
+        "split_csv": "configs/train_val_split_clean.csv",
+        "loss": {
+          "name": "wce_dice",
+          "dice_weight": 1.0,
+          "class_weights_path": "C:\\Users\\endle\\Downloads\\data255_project\\configs\\class_weights.json",
+          "class_weight_scheme": "median_frequency"
+        },
+        "experiment": "e4_unet_wce_dice",
+        "mode": "full",
+        "max_train_batches": null,
+        "max_val_batches": null
+      },
+      "training_summary_path": "/Users/dingyuyao/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed44_20261126T235656Z_16f7dd32/summary.json",
+      "clean_reproduction_abs_delta": null,
+      "split_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+      "miou_drop_from_clean": 0.15262042976723766,
+      "foreground_iou_drop_from_clean": 0.21136006912389926,
+      "background_iou_drop_from_clean": 0.09894085251182239,
+      "border_iou_drop_from_clean": 0.1475603676659914
+    }
+  ],
+  "aggregate": [
+    {
+      "experiment": "e1_unet_ce",
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.7430006031046477,
+      "miou_std": 0.005190223725684302,
+      "miou_drop_mean": 0.0,
+      "miou_drop_std": 0.0,
+      "foreground_iou_mean": 0.8253043081044578,
+      "foreground_iou_std": 0.003720798115125339,
+      "foreground_iou_drop_mean": 0.0,
+      "foreground_iou_drop_std": 0.0,
+      "background_iou_mean": 0.9051159558375008,
+      "background_iou_std": 0.0019489993571754484,
+      "background_iou_drop_mean": 0.0,
+      "background_iou_drop_std": 0.0,
+      "border_iou_mean": 0.4985815453719844,
+      "border_iou_std": 0.012792429692997914,
+      "border_iou_drop_mean": 0.0,
+      "border_iou_drop_std": 0.0
+    },
+    {
+      "experiment": "e1_unet_ce",
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.7106580621274379,
+      "miou_std": 0.008833649196046256,
+      "miou_drop_mean": 0.032342540977209754,
+      "miou_drop_std": 0.0037104348252877247,
+      "foreground_iou_mean": 0.7893513895716392,
+      "foreground_iou_std": 0.007129407461612774,
+      "foreground_iou_drop_mean": 0.03595291853281853,
+      "foreground_iou_drop_std": 0.004409802572018933,
+      "background_iou_mean": 0.8827076614480834,
+      "background_iou_std": 0.004063483859907983,
+      "background_iou_drop_mean": 0.02240829438941742,
+      "background_iou_drop_std": 0.002714991653427359,
+      "border_iou_mean": 0.459915135362591,
+      "border_iou_std": 0.01584004620203124,
+      "border_iou_drop_mean": 0.038666410009393415,
+      "border_iou_drop_std": 0.005220582633992748
+    },
+    {
+      "experiment": "e1_unet_ce",
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.6143019436349315,
+      "miou_std": 0.030727958704859806,
+      "miou_drop_mean": 0.12869865946971618,
+      "miou_drop_std": 0.02590580309090377,
+      "foreground_iou_mean": 0.6750165997529929,
+      "foreground_iou_std": 0.03533527390698304,
+      "foreground_iou_drop_mean": 0.15028770835146488,
+      "foreground_iou_drop_std": 0.03555057931706215,
+      "background_iou_mean": 0.8131990342751749,
+      "background_iou_std": 0.019673010836397685,
+      "background_iou_drop_mean": 0.09191692156232589,
+      "background_iou_drop_std": 0.019899047673531765,
+      "border_iou_mean": 0.3546901968766266,
+      "border_iou_std": 0.04540665082033988,
+      "border_iou_drop_mean": 0.14389134849535776,
+      "border_iou_drop_std": 0.03424681959280599
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.7518643797968716,
+      "miou_std": 0.004767378793454825,
+      "miou_drop_mean": 0.0,
+      "miou_drop_std": 0.0,
+      "foreground_iou_mean": 0.8287005105172432,
+      "foreground_iou_std": 0.008138037265529884,
+      "foreground_iou_drop_mean": 0.0,
+      "foreground_iou_drop_std": 0.0,
+      "background_iou_mean": 0.9068923840972292,
+      "background_iou_std": 0.0029159351619673446,
+      "background_iou_drop_mean": 0.0,
+      "background_iou_drop_std": 0.0,
+      "border_iou_mean": 0.5200002447761424,
+      "border_iou_std": 0.0037094083954210886,
+      "border_iou_drop_mean": 0.0,
+      "border_iou_drop_std": 0.0
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.7091056944550781,
+      "miou_std": 0.018058099580889296,
+      "miou_drop_mean": 0.042758685341793466,
+      "miou_drop_std": 0.013325985080121333,
+      "foreground_iou_mean": 0.7784134562208559,
+      "foreground_iou_std": 0.024648911110629418,
+      "foreground_iou_drop_mean": 0.05028705429638728,
+      "foreground_iou_drop_std": 0.016512118133242007,
+      "background_iou_mean": 0.8757305882383338,
+      "background_iou_std": 0.013601830039947001,
+      "background_iou_drop_mean": 0.031161795858895336,
+      "background_iou_drop_std": 0.011117203387957226,
+      "border_iou_mean": 0.47317303890604456,
+      "border_iou_std": 0.016137880254273023,
+      "border_iou_drop_mean": 0.04682720587009779,
+      "border_iou_drop_std": 0.01242847577239025
+    },
+    {
+      "experiment": "e2_unet_ce_dice",
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.5628742684271425,
+      "miou_std": 0.07110305655713645,
+      "miou_drop_mean": 0.18899011136972907,
+      "miou_drop_std": 0.06726540111321337,
+      "foreground_iou_mean": 0.5703376273074159,
+      "foreground_iou_std": 0.1147151985913344,
+      "foreground_iou_drop_mean": 0.25836288320982737,
+      "foreground_iou_drop_std": 0.10949120720432767,
+      "background_iou_mean": 0.7733067415763528,
+      "background_iou_std": 0.05012781482138554,
+      "background_iou_drop_mean": 0.13358564252087637,
+      "background_iou_drop_std": 0.047257787221188695,
+      "border_iou_mean": 0.34497843639765896,
+      "border_iou_std": 0.054604122315084845,
+      "border_iou_drop_mean": 0.17502180837848344,
+      "border_iou_drop_std": 0.05127614651830919
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.7418667688959241,
+      "miou_std": 0.004609773519098066,
+      "miou_drop_mean": 0.0,
+      "miou_drop_std": 0.0,
+      "foreground_iou_mean": 0.8229936220020395,
+      "foreground_iou_std": 0.0031817471246071865,
+      "foreground_iou_drop_mean": 0.0,
+      "foreground_iou_drop_std": 0.0,
+      "background_iou_mean": 0.8920296750868649,
+      "background_iou_std": 0.004280664725721075,
+      "background_iou_drop_mean": 0.0,
+      "background_iou_drop_std": 0.0,
+      "border_iou_mean": 0.5105770095988676,
+      "border_iou_std": 0.006811223816981207,
+      "border_iou_drop_mean": 0.0,
+      "border_iou_drop_std": 0.0
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.7049604516642722,
+      "miou_std": 0.008238618913610956,
+      "miou_drop_mean": 0.03690631723165183,
+      "miou_drop_std": 0.0039795374586328956,
+      "foreground_iou_mean": 0.7825524958055403,
+      "foreground_iou_std": 0.01067888148033193,
+      "foreground_iou_drop_mean": 0.0404411261964992,
+      "foreground_iou_drop_std": 0.008258619412536956,
+      "background_iou_mean": 0.8639062869471582,
+      "background_iou_std": 0.01207793998326616,
+      "background_iou_drop_mean": 0.028123388139706718,
+      "background_iou_drop_std": 0.009060017221033246,
+      "border_iou_mean": 0.4684225722401182,
+      "border_iou_std": 0.008030843462280144,
+      "border_iou_drop_mean": 0.042154437358749484,
+      "border_iou_drop_std": 0.003600517601385363
+    },
+    {
+      "experiment": "e3_unet_wce",
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.5947905453541406,
+      "miou_std": 0.0369780470154185,
+      "miou_drop_mean": 0.14707622354178343,
+      "miou_drop_std": 0.03491256594979635,
+      "foreground_iou_mean": 0.6133248297258386,
+      "foreground_iou_std": 0.07978126112839477,
+      "foreground_iou_drop_mean": 0.20966879227620092,
+      "foreground_iou_drop_std": 0.07893589876005282,
+      "background_iou_mean": 0.7930314096178992,
+      "background_iou_std": 0.01744403660613087,
+      "background_iou_drop_mean": 0.09899826546896573,
+      "background_iou_drop_std": 0.015071922701221882,
+      "border_iou_mean": 0.37801539671868395,
+      "border_iou_std": 0.017000837731810242,
+      "border_iou_drop_mean": 0.13256161288018373,
+      "border_iou_drop_std": 0.012083917646919459
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "sigma_pixels": 0.0,
+      "kernel_size": 1,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.7516703199196236,
+      "miou_std": 0.0027917055870464143,
+      "miou_drop_mean": 0.0,
+      "miou_drop_std": 0.0,
+      "foreground_iou_mean": 0.8273695744263697,
+      "foreground_iou_std": 0.004403112585474581,
+      "foreground_iou_drop_mean": 0.0,
+      "foreground_iou_drop_std": 0.0,
+      "background_iou_mean": 0.9010493077736821,
+      "background_iou_std": 0.0020210964982030765,
+      "background_iou_drop_mean": 0.0,
+      "background_iou_drop_std": 0.0,
+      "border_iou_mean": 0.526592077558819,
+      "border_iou_std": 0.002521060557598112,
+      "border_iou_drop_mean": 0.0,
+      "border_iou_drop_std": 0.0
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "sigma_pixels": 1.0,
+      "kernel_size": 7,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.7119947255671221,
+      "miou_std": 0.005896898016688759,
+      "miou_drop_mean": 0.039675594352501564,
+      "miou_drop_std": 0.003263881435691237,
+      "foreground_iou_mean": 0.7825617684957226,
+      "foreground_iou_std": 0.014309757161318845,
+      "foreground_iou_drop_mean": 0.044807805930647183,
+      "foreground_iou_drop_std": 0.009909971285142198,
+      "background_iou_mean": 0.8723606231588849,
+      "background_iou_std": 0.002880430638594686,
+      "background_iou_drop_mean": 0.028688684614797233,
+      "background_iou_drop_std": 0.0021952861310739996,
+      "border_iou_mean": 0.4810617850467586,
+      "border_iou_std": 0.0005872774135500738,
+      "border_iou_drop_mean": 0.04553029251206039,
+      "border_iou_drop_std": 0.001954673566602143
+    },
+    {
+      "experiment": "e4_unet_wce_dice",
+      "sigma_pixels": 2.0,
+      "kernel_size": 13,
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "miou_mean": 0.5706548420193555,
+      "miou_std": 0.08455801686472432,
+      "miou_drop_mean": 0.18101547790026815,
+      "miou_drop_std": 0.08289319296066523,
+      "foreground_iou_mean": 0.5655015450869794,
+      "foreground_iou_std": 0.15228419812367586,
+      "foreground_iou_drop_mean": 0.26186802933939035,
+      "foreground_iou_drop_std": 0.14874703179062138,
+      "background_iou_mean": 0.7809983501358011,
+      "background_iou_std": 0.057168222830434705,
+      "background_iou_drop_mean": 0.12005095763788098,
+      "background_iou_drop_std": 0.05705615862083643,
+      "border_iou_mean": 0.3654646308352858,
+      "border_iou_std": 0.044264947096597486,
+      "border_iou_drop_mean": 0.1611274467235332,
+      "border_iou_drop_std": 0.042906902576660286
+    }
+  ]
+}
