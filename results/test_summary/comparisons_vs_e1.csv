@@ -1,0 +1,7 @@
+experiment,cohort,miou_delta_pp,macro_dice_delta_pp,foreground_iou_delta_pp,background_iou_delta_pp,border_iou_delta_pp,foreground_dice_delta_pp,background_dice_delta_pp,border_dice_delta_pp
+e2_unet_ce_dice,official_full,0.856878,0.715456,0.020316,0.190649,2.359668,0.010444,0.105435,2.030490
+e3_unet_wce,official_full,0.610933,0.622232,-0.684973,-0.413558,2.931331,-0.413767,-0.229286,2.509750
+e4_unet_wce_dice,official_full,1.424464,1.199837,-0.160249,0.215572,4.218068,-0.096801,0.119259,3.577052
+e2_unet_ce_dice,overlap_filtered,0.851654,0.712148,0.014216,0.187250,2.353496,0.006759,0.103579,2.026107
+e3_unet_wce,overlap_filtered,0.612373,0.623542,-0.685330,-0.411468,2.933917,-0.414122,-0.228176,2.512924
+e4_unet_wce_dice,overlap_filtered,1.420034,1.197307,-0.164936,0.212415,4.212623,-0.099664,0.117540,3.574046

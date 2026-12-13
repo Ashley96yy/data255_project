@@ -1,0 +1,103 @@
+{
+  "split": "validation",
+  "seed": 42,
+  "models": {
+    "e1_unet_ce": {
+      "run_dir": "/Users/carol/Downloads/results/windows_4090_full/e1_unet_ce/full_seed42_20261126T195957Z_f4a0774b",
+      "seed": 42,
+      "selected_epoch": 29,
+      "checkpoint_sha256": "1b2733ba5fe2a513fad1523b833bf57bf199eb22aeb76ce17d35ad246a97852c"
+    },
+    "e2_unet_ce_dice": {
+      "run_dir": "/Users/carol/Downloads/results/windows_4090_full/e2_unet_ce_dice/full_seed42_20261126T202221Z_60ca204e",
+      "seed": 42,
+      "selected_epoch": 30,
+      "checkpoint_sha256": "35e9ae5efc0a66f955aa8d64255431fac7ed1e5554964baa21c267182509b664"
+    },
+    "e3_unet_wce": {
+      "run_dir": "/Users/carol/Downloads/results/windows_4090_full/e3_unet_wce/full_seed42_20261126T204355Z_8d01fc53",
+      "seed": 42,
+      "selected_epoch": 30,
+      "checkpoint_sha256": "ac74e3c056e51ad04014c0a7041d0fc7229b7a7df5771252693f6cae0183c9f9"
+    },
+    "e4_unet_wce_dice": {
+      "run_dir": "/Users/carol/Downloads/results/windows_4090_full/e4_unet_wce_dice/full_seed42_20261126T210515Z_783044fe",
+      "seed": 42,
+      "selected_epoch": 30,
+      "checkpoint_sha256": "6b7e6e2dd0623d8321c56332c5d5598579536e5f41fd829a59f9628145595104"
+    }
+  },
+  "pooled_miou_check": {
+    "e1_unet_ce": {
+      "recomputed_miou": 0.7481645247109081,
+      "recorded_miou": 0.748168117344373
+    },
+    "e2_unet_ce_dice": {
+      "recomputed_miou": 0.755586339519548,
+      "recorded_miou": 0.7555876765077914
+    },
+    "e3_unet_wce": {
+      "recomputed_miou": 0.7464570748712657,
+      "recorded_miou": 0.746456381351215
+    },
+    "e4_unet_wce_dice": {
+      "recomputed_miou": 0.7510321131740465,
+      "recorded_miou": 0.7510301892222616
+    }
+  },
+  "split_csv_sha256": "6b0ea9c5348757a7ea454419cf9635b61faddfd2c5d98714a997ce8d1f563f7a",
+  "fixed_cases": [
+    {
+      "position": 683,
+      "panel": "A",
+      "group": "Success",
+      "image_id": "Siamese_183"
+    },
+    {
+      "position": 328,
+      "panel": "B",
+      "group": "Success",
+      "image_id": "shiba_inu_131"
+    },
+    {
+      "position": 146,
+      "panel": "C",
+      "group": "Success",
+      "image_id": "german_shorthaired_123"
+    },
+    {
+      "position": 224,
+      "panel": "D",
+      "group": "Failure",
+      "image_id": "newfoundland_11"
+    },
+    {
+      "position": 432,
+      "panel": "E",
+      "group": "Failure",
+      "image_id": "Bengal_187"
+    },
+    {
+      "position": 658,
+      "panel": "F",
+      "group": "Failure",
+      "image_id": "samoyed_167"
+    }
+  ],
+  "border_change": {
+    "from": "e1_unet_ce",
+    "to": "e4_unet_wce_dice",
+    "gains": [
+      436,
+      474,
+      347
+    ],
+    "losses": [
+      636,
+      383,
+      289
+    ]
+  },
+  "per_image_miou": "mean over classes present in target or prediction of that image",
+  "pet_background_contrast": "Euclidean distance between mean pet and mean background RGB in [0, 1] at model input size"
+}

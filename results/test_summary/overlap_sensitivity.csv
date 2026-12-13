@@ -1,0 +1,5 @@
+experiment,miou_filtered_minus_full_pp,macro_dice_filtered_minus_full_pp,foreground_iou_filtered_minus_full_pp,background_iou_filtered_minus_full_pp,border_iou_filtered_minus_full_pp,foreground_dice_filtered_minus_full_pp,background_dice_filtered_minus_full_pp,border_dice_filtered_minus_full_pp
+e1_unet_ce,-0.027265,-0.018988,-0.028125,-0.020688,-0.032983,-0.016926,-0.011443,-0.028594
+e2_unet_ce_dice,-0.032489,-0.022296,-0.034225,-0.024087,-0.039155,-0.020612,-0.013299,-0.032977
+e3_unet_wce,-0.025825,-0.017678,-0.028482,-0.018597,-0.030397,-0.017281,-0.010332,-0.025420
+e4_unet_wce_dice,-0.031695,-0.021517,-0.032812,-0.023844,-0.038428,-0.019790,-0.013162,-0.031600
