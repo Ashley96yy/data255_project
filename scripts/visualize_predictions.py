@@ -59,7 +59,8 @@ LABELS = {
 CLASS_COLORS = ("#d55e00", "#196e82", "#bda3e5")
 DISPLAY_NAMES = ("Foreground", "Background", "Ambiguous border")
 E0_CASES = Path("results/e0_small_fcn/full_20261027T171436Z_9f44b7fa/e0_validation_example_scores.json")
-MATCH_TOLERANCE = 1e-6
+# Allow up to 0.001 percentage points for cross-device validation reproduction.
+MATCH_TOLERANCE = 1e-5
 
 
 # ---------------------------------------------------------------- scoring
